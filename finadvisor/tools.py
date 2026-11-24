@@ -38,10 +38,10 @@ def project_balances(store: Store, price: float, fees_day: float, fees_week: flo
 
 def list_wishlist(store: Store, due_only: bool = False) -> dict:
     """Wishlist items; due_only keeps items whose reminder date has arrived."""
-    items = store.read('wishlist.json')
+    saved = store.read('wishlist.json')
     if due_only:
-        items = [i for i in items if date.fromisoformat(i['reminder']) <= store.today()]
-    return {'as_of': store.today().isoformat(), 'now': store.now().isoformat(timespec='minutes'), 'items': items}
+        saved = [i for i in saved if date.fromisoformat(i['reminder']) <= store.today()]
+    return {'as_of': store.today().isoformat(), 'now': store.now().isoformat(timespec='minutes'), 'items': saved}
 
 
 def add_to_wishlist(store: Store, name: str, price: float, deduction: str, reminder: str = 'month') -> dict:
@@ -56,18 +56,18 @@ def add_to_wishlist(store: Store, name: str, price: float, deduction: str, remin
     entry = {'name': name.strip(), 'price': price, 'date': store.today().isoformat(),
              'timestamp': store.now().isoformat(timespec='seconds'), 'deduction': deduction.strip(),
              'reminder': reminder_date.isoformat()}
-    items = store.read('wishlist.json')
-    kept = [i for i in items if i['name'].lower() != entry['name'].lower()]
+    existing = store.read('wishlist.json')
+    kept = [i for i in existing if i['name'].lower() != entry['name'].lower()]
     store.write('wishlist.json', kept + [entry])
-    return {'saved': entry, 'updated': len(kept) < len(items), 'wishlist_size': len(kept) + 1}
+    return {'saved': entry, 'updated': len(kept) < len(existing), 'wishlist_size': len(kept) + 1}
 
 
 def remove_from_wishlist(store: Store, name: str) -> dict:
     """Remove an item (case-insensitive name) after the user buys it or no longer wants it."""
-    items = store.read('wishlist.json')
-    kept = [i for i in items if i['name'].lower() != name.strip().lower()]
+    before = store.read('wishlist.json')
+    kept = [i for i in before if i['name'].lower() != name.strip().lower()]
     store.write('wishlist.json', kept)
-    return {'removed': len(items) - len(kept), 'wishlist_size': len(kept)}
+    return {'removed': len(before) - len(kept), 'wishlist_size': len(kept)}
 
 
 def get_clock(store: Store) -> dict:
@@ -81,9 +81,10 @@ def get_clock(store: Store) -> dict:
 
 def due_within(store: Store, scope: str) -> list[dict]:
     """Bills due from today through the end of scope, paid or not (spending habits)."""
-    end = store.horizon(scope)
-    return sorted((p for p in store.read('payments.json')
-                   if store.today() <= date.fromisoformat(p['due']) <= end), key=lambda p: p['due'])
+    last_day = store.horizon(scope)
+    all_bills = store.read('payments.json')
+    return sorted((p for p in all_bills if store.today() <= date.fromisoformat(p['due']) <= last_day),
+                  key=lambda p: p['due'])
 
 
 def owed_within(store: Store, scope: str) -> list[dict]:
@@ -164,13 +165,13 @@ def savings_threshold(accounts: list[dict]) -> float:
 
 def current_accounts(store: Store) -> list[dict]:
     """Stored balances plus every scheduled deposit the simulated clock has reached."""
-    accounts = store.read('accounts.json')
+    balances = store.read('accounts.json')
     for d in store.read('deposits.json'):
         if date.fromisoformat(d['date']) <= store.today():
-            for a in accounts:
+            for a in balances:
                 if (a['bank'], a['type']) == (d['bank'], d['type']):
                     a['amount'] = round(a['amount'] + d['amount'], 2)
-    return accounts
+    return balances
 
 
 def get_accounts(store: Store) -> dict:
@@ -185,15 +186,15 @@ def get_accounts(store: Store) -> dict:
 def get_projected_totals(store: Store) -> dict:
     """Total money across all accounts at the end of each scope (day, week, month),
     including scheduled deposits still to come and expected interest."""
-    accounts = current_accounts(store)
+    live = current_accounts(store)
     deposits = [d for d in store.read('deposits.json') if date.fromisoformat(d['date']) > store.today()]
-    current = sum(a['amount'] for a in accounts)
+    current = sum(a['amount'] for a in live)
     result = {'as_of': store.today().isoformat(), 'current_total': round(current, 2),
               'through': {s: store.horizon(s).isoformat() for s in SCOPES},
               'expected_deposits': {}, 'expected_interest': {}, 'projected_total': {}}
     for scope, days in SCOPES.items():
         incoming = sum(d['amount'] for d in deposits if date.fromisoformat(d['date']) <= store.horizon(scope))
-        interest = sum(a['amount'] * a.get('apy', 0) * max(days, 1) / 365 for a in accounts)
+        interest = sum(a['amount'] * a.get('apy', 0) * max(days, 1) / 365 for a in live)
         result['expected_deposits'][scope] = round(incoming, 2)
         result['expected_interest'][scope] = round(interest, 2)
         result['projected_total'][scope] = round(current + incoming + interest, 2)
@@ -248,37 +249,32 @@ def _schema(properties: dict, required: list[str]) -> dict:
 NUMBER, STRING, BOOLEAN = {'type': 'number'}, {'type': 'string'}, {'type': 'boolean'}
 SCOPE = {'type': 'string', 'enum': list(SCOPES)}
 
+# One line per tool, so each tool's schema can be quoted exactly.
+PROJECT_FIELDS = ['price', 'fees_day', 'fees_week', 'fees_month', 'total_day', 'total_week', 'total_month']
+REMINDER = {'type': 'string', 'description': '"week", "month" or YYYY-MM-DD'}
+ACCOUNT_TYPE = {'type': 'string', 'enum': ['checking', 'savings']}
+BILL_REFERENCE = {'type': 'string', 'description': 'bill id, e.g. P01'}
+
 TOOLS = {
     ADVISOR: {
         'lookup_product': (lookup_product, _schema({'url': STRING}, ['url'])),
-        'project_balances': (project_balances, _schema(
-            {k: NUMBER for k in ('price', 'fees_day', 'fees_week', 'fees_month', 'total_day', 'total_week',
-                                 'total_month')},
-            ['price', 'fees_day', 'fees_week', 'fees_month', 'total_day', 'total_week', 'total_month'])),
+        'project_balances': (project_balances, _schema({k: NUMBER for k in PROJECT_FIELDS}, PROJECT_FIELDS)),
         'list_wishlist': (list_wishlist, _schema({'due_only': BOOLEAN}, [])),
-        'add_to_wishlist': (add_to_wishlist, _schema(
-            {'name': STRING, 'price': NUMBER, 'deduction': STRING,
-             'reminder': {'type': 'string', 'description': '"week", "month" or YYYY-MM-DD'}},
-            ['name', 'price', 'deduction'])),
+        'add_to_wishlist': (add_to_wishlist, _schema({'name': STRING, 'price': NUMBER, 'deduction': STRING, 'reminder': REMINDER}, ['name', 'price', 'deduction'])),
         'remove_from_wishlist': (remove_from_wishlist, _schema({'name': STRING}, ['name'])),
         'get_clock': (get_clock, _schema({}, [])),
     },
     PAYMENTS: {
         'get_upcoming_fees': (get_upcoming_fees, _schema({'scope': SCOPE}, ['scope'])),
         'list_unpaid_bills': (list_unpaid_bills, _schema({}, [])),
-        'mark_bill_paid': (mark_bill_paid, _schema({'bill_id': STRING, 'confirmation': STRING},
-                                                   ['bill_id', 'confirmation'])),
+        'mark_bill_paid': (mark_bill_paid, _schema({'bill_id': STRING, 'confirmation': STRING}, ['bill_id', 'confirmation'])),
         'spending_chart': (spending_chart, _schema({'scope': SCOPE}, [])),
     },
     BANK: {
         'get_accounts': (get_accounts, _schema({}, [])),
         'get_projected_totals': (get_projected_totals, _schema({}, [])),
-        'check_savings_threshold': (check_savings_threshold, _schema(
-            {'day': NUMBER, 'week': NUMBER, 'month': NUMBER}, ['day', 'week', 'month'])),
-        'debit_account': (debit_account, _schema(
-            {'bank': STRING, 'account_type': {'type': 'string', 'enum': ['checking', 'savings']},
-             'amount': NUMBER, 'reference': {'type': 'string', 'description': 'bill id, e.g. P01'}},
-            ['bank', 'account_type', 'amount', 'reference'])),
+        'check_savings_threshold': (check_savings_threshold, _schema({'day': NUMBER, 'week': NUMBER, 'month': NUMBER}, ['day', 'week', 'month'])),
+        'debit_account': (debit_account, _schema({'bank': STRING, 'account_type': ACCOUNT_TYPE, 'amount': NUMBER, 'reference': BILL_REFERENCE}, ['bank', 'account_type', 'amount', 'reference'])),
     },
 }
 

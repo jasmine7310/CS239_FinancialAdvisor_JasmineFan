@@ -188,9 +188,9 @@ def payments_script(text: str, sender: str, history: list):
     if 'bank' in low or 'balance' in low:
         return "I don't have access to your bank accounts; please ask Bank Agent."
     if re.search(r'\b(buy|afford|purchase)', low):
-        return "I don't advise on purchases; please ask Financial Advisor."
-    bills = (yield 'list_unpaid_bills', {})['bills']
-    return f'You have {len(bills)} unpaid bills. Ask me to pay one, or about your spending.'
+        return "I don't advise on purchases; please ask the Financial Advisor."
+    open_bills = (yield 'list_unpaid_bills', {})['bills']
+    return f'You have {len(open_bills)} unpaid bills. Ask me to pay one, or about your spending.'
 
 
 def bank_script(text: str, sender: str, history: list):
@@ -223,8 +223,8 @@ def bank_script(text: str, sender: str, history: list):
                                              for a in accounts['accounts'])
     if sender != USER:
         return 'I share only projected totals and savings-threshold answers with other agents.'
-    if re.search(r'\b(buy|afford|purchase)', low):
-        return "I don't advise on purchases; please ask Financial Advisor."
+    if re.search(r'\b(afford|buy|purchase)', low):
+        return "I don't advise on purchases; ask Financial Advisor whether you can afford it."
     return 'I can show your accounts or your projected totals.'
 
 
@@ -244,7 +244,7 @@ class ScriptedBackend:
     def __init__(self):
         self.calls = 0
 
-    def complete(self, agent: str, system: str, messages: list, tools: list) -> Reply:
+    def complete(self, agent: str, system: str, messages: list[dict], tools: list[dict]) -> Reply:
         start = max(i for i, m in enumerate(messages) if m['role'] == 'user' and isinstance(m['content'], str))
         label, _, text = messages[start]['content'].partition('\n')
         sender = USER if label == '[Message from the user]' else label[len('[Message from '):-1]
