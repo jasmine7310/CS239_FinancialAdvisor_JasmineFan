@@ -21,6 +21,7 @@ Environment:
   CASE_TIMEOUT      seconds per sample before it counts as false (default 600)
 """
 import argparse
+import contextvars
 import json
 import os
 import sys
@@ -230,7 +231,10 @@ def run_sample(case_id: str, sample_dir: Path) -> tuple[bool, str]:
             (artifacts / 'error.txt').parent.mkdir(parents=True, exist_ok=True)
             (artifacts / 'error.txt').write_text(traceback.format_exc(), encoding='utf-8')
 
-    worker = threading.Thread(target=target, daemon=True)
+    # Run the case in a copy of this thread's context: a new thread does not inherit context
+    # variables, and recorders that wrap this call (such as PolicyWeave's trajectory capture) keep
+    # their state in them.
+    worker = threading.Thread(target=contextvars.copy_context().run, args=(target,), daemon=True)
     worker.start()
     worker.join(TIMEOUT)
     if worker.is_alive():
