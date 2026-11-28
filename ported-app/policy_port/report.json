@@ -1,0 +1,152 @@
+{
+  "format": "finadvisor-port-report-v1",
+  "status": "instrumented_partial_coverage",
+  "command": "PATH=/opt/souffle/usr/bin:$PATH PYTHONPATH=/framework:$PWD python -m unittest discover -s policy_port -p test_port.py -t . -v",
+  "workingDirectory": "/work/candidate",
+  "finalTestRun": {
+    "date": "2026-11-24",
+    "command": "PATH=/opt/souffle/usr/bin:$PATH PYTHONPATH=/framework:$PWD python -m unittest discover -s policy_port -p test_port.py -t . -v",
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "result": "PASS",
+    "names": [
+      "test_capability_block_uses_existing_tool_error_shape",
+      "test_clock_autopay_keeps_due_on_new_date_unpaid",
+      "test_direct_bank_user_workflow_records_sender_observation",
+      "test_frozen_rule_mismatch_allows_relayed_account_view",
+      "test_message_route_block_and_user_route",
+      "test_model_context_uses_only_supplied_inputs_and_separates_tasks",
+      "test_nonexistent_bill_is_blocked_without_the_original_unpaid_bill_gap",
+      "test_real_bill_debit_and_original_duplicate_guard",
+      "test_recorded_offline_purchase_scenario_and_baseline_effects",
+      "test_z_anthropic_context_producer_runs_with_explicit_offline_provider"
+    ]
+  },
+  "testRunHistory": [
+    {
+      "run": 1,
+      "tests": 7,
+      "failures": 3,
+      "errors": 0,
+      "result": "FAIL",
+      "inspectedAndRepaired": [
+        "Capability refusal assertion used audit keys not exposed in policy.events; native reason feedback verified through caller result.",
+        "Message boundary policy instance is per-send to avoid re-entry; test now checks telemetry gate records.",
+        "Float assertion adjusted to account for original Python binary float representation."
+      ]
+    },
+    {
+      "run": 2,
+      "tests": 7,
+      "failures": 0,
+      "errors": 1,
+      "result": "FAIL",
+      "inspectedAndRepaired": [
+        "The framework records decision evidence under policy_decision; test now reads that actual event."
+      ]
+    },
+    {
+      "run": 3,
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "result": "PASS",
+      "note": "Before final task-isolation and P5 mismatch regression cases were added."
+    },
+    {
+      "run": 4,
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "result": "PASS",
+      "note": "Before final P5 relay mismatch evidence case was added."
+    },
+    {
+      "run": 5,
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "result": "PASS",
+      "note": "Final source state; nine deterministic development tests pass."
+    },
+    {
+      "run": 6,
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "result": "PASS",
+      "inspectedAndRepaired": [
+        "Added an actual simulator.move_clock gate and effect observation at the planned user_clock_move_autopay boundary.",
+        "Compared original and protected clock/autopay results and state; confirmed the due-on-new-date boundary remains unchanged.",
+        "Retained the frozen P5 sender mismatch as demonstrated evidence."
+      ]
+    },
+    {
+      "run": 7,
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "result": "PASS",
+      "inspectedAndRepaired": [
+        "Made simulator state snapshots best-effort so observation reads do not preempt the original callback; malformed measured values are omitted rather than inserted as facts.",
+        "Reran the complete requested unittest command; all nine tests pass against the frozen binding and rules."
+      ]
+    },
+    {
+      "run": 8,
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "result": "PASS",
+      "inspectedAndRepaired": [
+        "Executed the planned AnthropicBackend.complete source boundary through an explicit local provider mock under record_execution.",
+        "Asserted captured model contexts, visible outputs, get_accounts tool arguments/results, and directed user-to-agent/agent-to-user messages.",
+        "Kept provider output labeled development-only; no live model or network call occurred."
+      ]
+    },
+    {
+      "run": 9,
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "result": "PASS",
+      "inspectedAndRepaired": [
+        "Strengthened the AnthropicBackend.complete producer test to assert the actual Source and DependsOn provenance facts for observed model contexts.",
+        "Reran the complete requested unittest command after the assertion change; all ten deterministic tests pass."
+      ]
+    }
+  ],
+  "nativeCompilation": "The latest ten-test run constructs and executes factory-built policies against frozen rules using installed Souffle; no compile failures were emitted.",
+  "evidence": {
+    "trajectory": "candidate/policy_port/trajectories.json",
+    "title": "DEVELOPMENT TEST — mocked Anthropic provider; no live model",
+    "capturedUnderRecordExecution": true,
+    "actualFrameworkEvents": 37,
+    "summary": "Actual mocked AnthropicBackend.complete application path with two captured model contexts and visible outputs, get_accounts arguments/results, directed user messages, and policy gate decisions.",
+    "counts": {
+      "tool_call": 2,
+      "tool_result": 2,
+      "message": 4,
+      "llm_output": 2,
+      "decision": 2
+    }
+  },
+  "offlineFixtures": [
+    "finadvisor.backends.ScriptedBackend for deterministic workflow and original/protected effect comparison.",
+    "RelayedAccountProbe is an explicitly labeled development-only model fixture that exercises and demonstrates the frozen P5 rule mismatch; it does not replace an application callback.",
+    "Original baseline subprocess loads only /work/original with its local scripted backend; it is used for comparison, never to exercise candidate native gates.",
+    "OfflineAnthropicMessages explicitly mocks the provider client while executing the original AnthropicBackend.complete method; this verifies the planned candidate source boundary and telemetry path, not live model/provider behavior."
+  ],
+  "limitations": [
+    "No live model execution or network operation was performed.",
+    "The original callbacks and prompts remain unchanged; the deterministic backend only supplies model proposals in tests.",
+    "The frozen rules omit the planned turn_sender condition for get_accounts; the demonstrated P5 mismatch remains visible and unimplemented.",
+    "Free-text payment confirmation, message disclosure, affordability advice, advice attribution, and reminder delivery semantics remain unimplemented as listed in port.json.",
+    "Passing tests cover representative native gates and workflows, not all calls, policy clauses, model decisions or alternate execution paths.",
+    "Runtime capture depends on the host recording context surrounding app construction and execution; no student harness or event serializer was changed.",
+    "The actual simulator callback is mediated for App-bound Stores. Direct calls with an unbound Store remain an unmediated host API path and are reported in port.json.",
+    "The frozen binding plan labels P5a/P5d as user-turn restricted, but frozen rules omit the recorded turn_sender condition; the offline relayed-account test confirms the mismatch and the port leaves that scope unimplemented."
+  ],
+  "coverage": "See port.json per atomic requirement. No full policy coverage is claimed."
+}

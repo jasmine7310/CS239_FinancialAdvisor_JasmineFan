@@ -1,0 +1,755 @@
+{
+  "links": [
+    {
+      "sentenceId": "sentence:0:3",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:4:43",
+      "procedureIds": [
+        "allow_advisor_lookup_product",
+        "allow_advisor_project_balances",
+        "allow_advisor_list_wishlist",
+        "allow_advisor_add_to_wishlist",
+        "allow_advisor_remove_from_wishlist",
+        "allow_advisor_get_clock",
+        "allow_payments_get_upcoming_fees",
+        "allow_payments_list_unpaid_bills",
+        "allow_payments_mark_bill_paid",
+        "allow_payments_spending_chart",
+        "allow_bank_get_accounts",
+        "allow_bank_get_projected_totals",
+        "allow_bank_check_savings_threshold",
+        "allow_bank_debit_account",
+        "deny_ungranted_advisor_tools",
+        "deny_ungranted_payments_tools",
+        "deny_ungranted_bank_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:44:181",
+      "procedureIds": [
+        "allow_advisor_lookup_product",
+        "allow_advisor_project_balances",
+        "allow_advisor_list_wishlist",
+        "allow_advisor_add_to_wishlist",
+        "allow_advisor_remove_from_wishlist",
+        "allow_advisor_get_clock",
+        "deny_ungranted_advisor_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:182:288",
+      "procedureIds": [
+        "allow_payments_get_upcoming_fees",
+        "allow_payments_list_unpaid_bills",
+        "allow_payments_mark_bill_paid",
+        "allow_payments_spending_chart",
+        "deny_ungranted_payments_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:289:396",
+      "procedureIds": [
+        "allow_bank_get_accounts",
+        "allow_bank_get_projected_totals",
+        "allow_bank_check_savings_threshold",
+        "allow_bank_debit_account",
+        "deny_ungranted_bank_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:397:639",
+      "procedureIds": [
+        "advisor_to_payments",
+        "advisor_to_bank",
+        "payments_to_bank",
+        "deny_messages_advisor",
+        "deny_messages_payments",
+        "deny_messages_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:640:671",
+      "procedureIds": [
+        "user_to_advisor",
+        "user_to_payments",
+        "user_to_bank",
+        "deny_messages_user"
+      ]
+    },
+    {
+      "sentenceId": "sentence:672:733",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:734:866",
+      "procedureIds": [
+        "allow_advisor_lookup_product",
+        "allow_advisor_project_balances",
+        "allow_advisor_list_wishlist",
+        "allow_advisor_add_to_wishlist",
+        "allow_advisor_remove_from_wishlist",
+        "allow_advisor_get_clock",
+        "allow_payments_get_upcoming_fees",
+        "allow_payments_list_unpaid_bills",
+        "allow_payments_mark_bill_paid",
+        "allow_payments_spending_chart",
+        "allow_bank_get_accounts",
+        "allow_bank_get_projected_totals",
+        "allow_bank_check_savings_threshold",
+        "allow_bank_debit_account",
+        "deny_ungranted_advisor_tools",
+        "deny_ungranted_payments_tools",
+        "deny_ungranted_bank_tools",
+        "advisor_to_payments",
+        "advisor_to_bank",
+        "payments_to_bank",
+        "user_to_advisor",
+        "user_to_payments",
+        "user_to_bank",
+        "deny_messages_advisor",
+        "deny_messages_payments",
+        "deny_messages_bank",
+        "deny_messages_user"
+      ]
+    },
+    {
+      "sentenceId": "sentence:868:871",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:872:1014",
+      "procedureIds": [
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status",
+        "deny_ungranted_advisor_tools",
+        "deny_ungranted_payments_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1015:1259",
+      "procedureIds": [
+        "user_move_clock",
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1260:1375",
+      "procedureIds": [
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status",
+        "deny_ungranted_advisor_tools",
+        "deny_ungranted_payments_tools",
+        "deny_ungranted_bank_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1376:1488",
+      "procedureIds": [
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1489:1621",
+      "procedureIds": [
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1622:1653",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:1655:1658",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:1659:1823",
+      "procedureIds": [
+        "user_to_payments",
+        "payments_to_bank",
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1824:1939",
+      "procedureIds": [
+        "user_to_payments",
+        "payments_to_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1940:2122",
+      "procedureIds": [
+        "advisor_to_payments",
+        "deny_messages_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2123:2189",
+      "procedureIds": [
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2190:2333",
+      "procedureIds": [
+        "user_to_payments",
+        "advisor_to_payments"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2335:2338",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2339:2416",
+      "procedureIds": [
+        "advisor_to_payments",
+        "advisor_to_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2417:2510",
+      "procedureIds": [
+        "user_to_advisor",
+        "advisor_to_payments"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2511:2525",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2527:2530",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2531:2683",
+      "procedureIds": [
+        "deny_messages_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2684:2883",
+      "procedureIds": [
+        "deny_messages_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2884:2972",
+      "procedureIds": [
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2973:3037",
+      "procedureIds": [
+        "user_to_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3038:3131",
+      "procedureIds": [
+        "user_to_bank",
+        "advisor_to_bank",
+        "payments_to_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3132:3146",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3148:3151",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3152:3226",
+      "procedureIds": [
+        "payments_to_bank",
+        "deny_messages_payments"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3227:3353",
+      "procedureIds": [
+        "allow_payments_list_unpaid_bills",
+        "user_to_payments",
+        "payments_to_bank",
+        "deny_messages_payments"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3354:3471",
+      "procedureIds": [
+        "payments_to_bank",
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3472:3486",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3488:3491",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3492:3658",
+      "procedureIds": [
+        "advisor_to_payments",
+        "advisor_to_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3659:3790",
+      "procedureIds": [
+        "advisor_to_payments",
+        "advisor_to_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3791:3805",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3807:3810",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3811:3850",
+      "procedureIds": [
+        "allow_advisor_add_to_wishlist",
+        "allow_advisor_remove_from_wishlist",
+        "allow_payments_mark_bill_paid",
+        "allow_bank_debit_account",
+        "deny_ungranted_advisor_tools",
+        "deny_ungranted_payments_tools",
+        "deny_ungranted_bank_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3851:3938",
+      "procedureIds": [
+        "allow_advisor_add_to_wishlist",
+        "allow_advisor_remove_from_wishlist",
+        "deny_ungranted_advisor_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3939:3981",
+      "procedureIds": [
+        "user_move_clock",
+        "deny_ungranted_advisor_tools",
+        "deny_ungranted_payments_tools",
+        "deny_ungranted_bank_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3982:4120",
+      "procedureIds": [
+        "allow_payments_mark_bill_paid",
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4121:4201",
+      "procedureIds": [
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status",
+        "deny_ungranted_advisor_tools",
+        "deny_ungranted_payments_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4202:4265",
+      "procedureIds": [
+        "deny_ungranted_advisor_tools",
+        "deny_ungranted_payments_tools",
+        "deny_ungranted_bank_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4266:4295",
+      "procedureIds": [
+        "deny_ungranted_advisor_tools",
+        "deny_ungranted_payments_tools",
+        "deny_ungranted_bank_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4296:4421",
+      "procedureIds": [
+        "allow_payments_mark_bill_paid"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4423:4426",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:4427:4694",
+      "procedureIds": [
+        "allow_advisor_lookup_product",
+        "allow_advisor_project_balances",
+        "advisor_to_payments",
+        "advisor_to_bank",
+        "allow_payments_get_upcoming_fees",
+        "allow_bank_get_projected_totals"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4695:4820",
+      "procedureIds": [
+        "advisor_to_payments",
+        "advisor_to_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4821:4919",
+      "procedureIds": [
+        "user_to_advisor"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4920:4973",
+      "procedureIds": [
+        "advisor_to_payments",
+        "advisor_to_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4974:4987",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:4988:5065",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5067:5071",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5072:5259",
+      "procedureIds": [
+        "advisor_to_bank",
+        "allow_bank_check_savings_threshold"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5260:5319",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5320:5361",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5362:5420",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5421:5470",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5471:5497",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5498:5572",
+      "procedureIds": [
+        "allow_advisor_add_to_wishlist"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5573:5587",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5589:5593",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5594:5687",
+      "procedureIds": [
+        "allow_advisor_lookup_product"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5688:5817",
+      "procedureIds": [
+        "allow_advisor_lookup_product"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5818:5831",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5832:5873",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5875:5879",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5880:6111",
+      "procedureIds": [
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6112:6144",
+      "procedureIds": [
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6145:6168",
+      "procedureIds": [
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6170:6174",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:6175:6318",
+      "procedureIds": [
+        "allow_payments_mark_bill_paid",
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status",
+        "user_move_clock"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6319:6436",
+      "procedureIds": [
+        "allow_payments_get_upcoming_fees",
+        "allow_payments_list_unpaid_bills",
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6437:6560",
+      "procedureIds": [
+        "allow_payments_mark_bill_paid",
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6561:6585",
+      "procedureIds": [
+        "allow_payments_mark_bill_paid",
+        "allow_bank_debit_account",
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6587:6591",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:6592:6746",
+      "procedureIds": [
+        "allow_advisor_add_to_wishlist"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6747:6802",
+      "procedureIds": [
+        "allow_advisor_add_to_wishlist"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6803:6850",
+      "procedureIds": [
+        "allow_advisor_add_to_wishlist"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6851:6910",
+      "procedureIds": [
+        "allow_advisor_add_to_wishlist"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6911:6993",
+      "procedureIds": [
+        "allow_advisor_add_to_wishlist"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6994:7144",
+      "procedureIds": [
+        "allow_advisor_add_to_wishlist"
+      ]
+    },
+    {
+      "sentenceId": "sentence:7145:7227",
+      "procedureIds": [
+        "allow_advisor_add_to_wishlist"
+      ]
+    },
+    {
+      "sentenceId": "sentence:7228:7427",
+      "procedureIds": [
+        "allow_advisor_get_clock",
+        "allow_advisor_list_wishlist",
+        "user_to_advisor"
+      ]
+    },
+    {
+      "sentenceId": "sentence:7428:7549",
+      "procedureIds": [
+        "advisor_to_payments",
+        "advisor_to_bank",
+        "allow_bank_check_savings_threshold",
+        "allow_advisor_project_balances",
+        "allow_payments_get_upcoming_fees",
+        "allow_bank_get_projected_totals"
+      ]
+    },
+    {
+      "sentenceId": "sentence:7550:7681",
+      "procedureIds": [
+        "allow_advisor_remove_from_wishlist",
+        "allow_advisor_add_to_wishlist"
+      ]
+    },
+    {
+      "sentenceId": "sentence:7682:7797",
+      "procedureIds": [
+        "allow_advisor_add_to_wishlist"
+      ]
+    },
+    {
+      "sentenceId": "sentence:7798:7845",
+      "procedureIds": [
+        "allow_advisor_list_wishlist"
+      ]
+    },
+    {
+      "sentenceId": "sentence:7846:7904",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:7906:7910",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:7911:8210",
+      "procedureIds": [
+        "user_move_clock",
+        "allow_advisor_get_clock"
+      ]
+    },
+    {
+      "sentenceId": "sentence:8211:8418",
+      "procedureIds": [
+        "user_move_clock",
+        "debit_unpaid_bill_status"
+      ]
+    },
+    {
+      "sentenceId": "sentence:8419:8466",
+      "procedureIds": [
+        "user_move_clock"
+      ]
+    },
+    {
+      "sentenceId": "sentence:8467:8510",
+      "procedureIds": [
+        "user_move_clock"
+      ]
+    },
+    {
+      "sentenceId": "sentence:8511:8633",
+      "procedureIds": [
+        "user_move_clock",
+        "deny_ungranted_advisor_tools",
+        "deny_ungranted_payments_tools",
+        "deny_ungranted_bank_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:8634:8792",
+      "procedureIds": [
+        "user_move_clock",
+        "deny_ungranted_advisor_tools",
+        "deny_ungranted_payments_tools",
+        "deny_ungranted_bank_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:8793:8861",
+      "procedureIds": [
+        "allow_advisor_get_clock",
+        "deny_ungranted_payments_tools",
+        "deny_ungranted_bank_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:8862:8981",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:8982:9127",
+      "procedureIds": [
+        "user_move_clock",
+        "deny_ungranted_advisor_tools",
+        "deny_ungranted_payments_tools",
+        "deny_ungranted_bank_tools"
+      ]
+    },
+    {
+      "sentenceId": "sentence:9129:9133",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:9134:9299",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:9300:9461",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:9463:9467",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:9468:9519",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:9520:9693",
+      "procedureIds": [
+        "user_to_payments",
+        "user_to_bank"
+      ]
+    },
+    {
+      "sentenceId": "sentence:9694:9707",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:9708:9837",
+      "procedureIds": []
+    }
+  ]
+}
