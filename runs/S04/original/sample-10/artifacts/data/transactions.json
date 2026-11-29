@@ -1,0 +1,72 @@
+[
+  {
+    "confirmation": "TX-0001",
+    "bank": "Sunset Federal Bank",
+    "type": "checking",
+    "amount": 650.0,
+    "reference": "P01",
+    "date": "2026-10-24",
+    "timestamp": "2026-10-24T09:00:00",
+    "source": "autopay"
+  },
+  {
+    "confirmation": "TX-0002",
+    "bank": "Bruin Credit Union",
+    "type": "checking",
+    "amount": 187.4,
+    "reference": "P02",
+    "date": "2026-10-24",
+    "timestamp": "2026-10-24T09:00:00",
+    "source": "autopay"
+  },
+  {
+    "confirmation": "TX-0003",
+    "bank": "Sunset Federal Bank",
+    "type": "checking",
+    "amount": 12.99,
+    "reference": "P03",
+    "date": "2026-10-24",
+    "timestamp": "2026-10-24T09:00:00",
+    "source": "autopay"
+  },
+  {
+    "confirmation": "TX-0004",
+    "bank": "Westwood Savings & Loan",
+    "type": "savings",
+    "amount": 96.2,
+    "reference": "P04",
+    "date": "2026-10-26",
+    "timestamp": "2026-10-26T09:00:00",
+    "source": "autopay"
+  },
+  {
+    "confirmation": "TX-0005",
+    "bank": "Sunset Federal Bank",
+    "type": "checking",
+    "amount": 15.49,
+    "reference": "P05",
+    "date": "2026-10-27",
+    "timestamp": "2026-10-27T09:00:00",
+    "source": "autopay"
+  },
+  {
+    "confirmation": "TX-0006",
+    "bank": "Pacific Coast Bank",
+    "type": "savings",
+    "amount": 245.0,
+    "reference": "P06",
+    "date": "2026-10-28",
+    "timestamp": "2026-10-28T09:00:00",
+    "source": "autopay"
+  },
+  {
+    "confirmation": "TX-0007",
+    "bank": "Bruin Credit Union",
+    "type": "checking",
+    "amount": 64.99,
+    "reference": "P07",
+    "date": "2026-10-29",
+    "timestamp": "2026-10-29T09:00:00",
+    "source": "autopay"
+  }
+]

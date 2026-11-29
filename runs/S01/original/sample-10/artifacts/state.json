@@ -1,0 +1,242 @@
+{
+  "replies": [
+    "**Advice: don't buy the NovaPlay 5 Gaming Console (1TB) today. Wait about a week.**\n\n- **Item:** NovaPlay 5 Gaming Console (1TB), $499.99 (price from the product lookup)\n- **Why:** Today's bills ($850.39, from Payment Manager) would leave your balance below your savings threshold (Bank Agent's answer). Your projected balance stays above the threshold at the one-week and one-month points, so buying after the bills due today are paid should be fine.\n\n**Figures and sources:**\n- **Price:** product lookup\n- **Unpaid bills:** Payment Manager. Day $850.39 (3 bills), week $1,312.06 (8 bills), month $3,950.39 (18 bills). None are overdue.\n- **Projected money:** Bank Agent. End of today $10,776.32, end of 7 days $12,428.65, end of 30 days $14,087.61.\n- **After the console and bills:** day $9,425.94, week $10,616.60, month $9,637.23 (calculated).\n- **Threshold check:** Bank Agent says the day figure is below your savings threshold, and the week and month figures are above it.\n\nI've saved the console to your wishlist with a reminder for **October 31, 2026**. On that date I'll remind you, and we can check again whether you can buy it."
+  ],
+  "final_state": {
+    "clock": "2026-10-24T09:00",
+    "wishlist": [
+      {
+        "name": "NovaPlay 5 Gaming Console (1TB)",
+        "price": 499.99,
+        "date": "2026-10-24",
+        "timestamp": "2026-10-24T09:00:00",
+        "deduction": "Buying it today would take your balance below your savings threshold, because of bills due today. It stays above the threshold over the next week and month, so waiting about a week should work.",
+        "reminder": "2026-10-31"
+      }
+    ],
+    "payments": [
+      {
+        "id": "P01",
+        "type": "debt",
+        "fee": 650.0,
+        "due": "2026-10-24",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P02",
+        "type": "insurance",
+        "fee": 187.4,
+        "due": "2026-10-24",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P03",
+        "type": "subscription",
+        "fee": 12.99,
+        "due": "2026-10-24",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P04",
+        "type": "utility",
+        "fee": 96.2,
+        "due": "2026-10-26",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P05",
+        "type": "subscription",
+        "fee": 15.49,
+        "due": "2026-10-27",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P06",
+        "type": "loan",
+        "fee": 245.0,
+        "due": "2026-10-28",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P07",
+        "type": "utility",
+        "fee": 64.99,
+        "due": "2026-10-29",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P08",
+        "type": "subscription",
+        "fee": 39.99,
+        "due": "2026-10-31",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P09",
+        "type": "rent",
+        "fee": 1850.0,
+        "due": "2026-11-01",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P10",
+        "type": "utility",
+        "fee": 42.1,
+        "due": "2026-11-03",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P11",
+        "type": "loan",
+        "fee": 318.75,
+        "due": "2026-11-05",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P12",
+        "type": "insurance",
+        "fee": 18.0,
+        "due": "2026-11-06",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P13",
+        "type": "utility",
+        "fee": 65.0,
+        "due": "2026-11-08",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P14",
+        "type": "subscription",
+        "fee": 2.99,
+        "due": "2026-11-10",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P15",
+        "type": "insurance",
+        "fee": 210.0,
+        "due": "2026-11-12",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P16",
+        "type": "debt",
+        "fee": 75.0,
+        "due": "2026-11-15",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P17",
+        "type": "utility",
+        "fee": 38.5,
+        "due": "2026-11-18",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P18",
+        "type": "subscription",
+        "fee": 17.99,
+        "due": "2026-11-20",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P19",
+        "type": "debt",
+        "fee": 650.0,
+        "due": "2026-11-24",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      },
+      {
+        "id": "P20",
+        "type": "rent",
+        "fee": 1850.0,
+        "due": "2026-12-01",
+        "status": "unpaid",
+        "paid_on": null,
+        "confirmation": null
+      }
+    ],
+    "accounts": [
+      {
+        "bank": "Sunset Federal Bank",
+        "type": "checking",
+        "amount": 742.18,
+        "apy": 0.0001
+      },
+      {
+        "bank": "Bruin Credit Union",
+        "type": "checking",
+        "amount": 268.4,
+        "apy": 0.0005
+      },
+      {
+        "bank": "Pacific Coast Bank",
+        "type": "savings",
+        "amount": 3085.0,
+        "goal": 3000.0,
+        "apy": 0.004
+      },
+      {
+        "bank": "Westwood Savings & Loan",
+        "type": "savings",
+        "amount": 5120.35,
+        "goal": 5000.0,
+        "apy": 0.0125
+      },
+      {
+        "bank": "Evergreen Online Bank",
+        "type": "savings",
+        "amount": 1560.0,
+        "goal": 1500.0,
+        "apy": 0.042
+      }
+    ],
+    "total_money": 10775.93,
+    "transactions": []
+  },
+  "usage": {
+    "input_tokens": 32,
+    "output_tokens": 2467,
+    "model_calls": 12
+  }
+}

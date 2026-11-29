@@ -1,0 +1,7712 @@
+{
+  "format": "policyscope-trajectory",
+  "version": 1,
+  "traceId": "6e4c869f324a4ccaade1b0724a6f42e1",
+  "policy": {
+    "binding": {
+      "version": 1,
+      "id": "application-policy",
+      "context": "Reviewed local application policy.",
+      "predicates": {
+        "Request": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Principal",
+            "EventKind"
+          ],
+          "meaning": "Runtime-owned immutable request."
+        },
+        "Parameter": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Name",
+            "Value"
+          ],
+          "meaning": "Runtime-bound request argument."
+        },
+        "Allow": {
+          "kind": "derived",
+          "args": [
+            "Q"
+          ],
+          "meaning": "Explicit request permission."
+        },
+        "Deny": {
+          "kind": "derived",
+          "args": [
+            "Q",
+            "Reason"
+          ],
+          "meaning": "Explicit request refusal; overrides Allow."
+        },
+        "Capability": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Scope",
+            "EventKind"
+          ],
+          "meaning": "Explicit operation grant on a resource or permission scope."
+        },
+        "PrincipalGroup": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct membership in a configured role or user group; a group can itself be a member. Supplied by trusted configuration or an authoritative identity source, never inferred from an agent-chosen name."
+        },
+        "ResourceGroup": {
+          "kind": "input",
+          "args": [
+            "Parent",
+            "Child"
+          ],
+          "meaning": "Permission-scope membership; grants on a parent apply to its descendants."
+        },
+        "InGroup": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct or nested role/user-group membership from PrincipalGroup. Membership alone is not permission."
+        },
+        "Can": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Resource",
+            "EventKind"
+          ],
+          "meaning": "Grant including declared principal and resource memberships; not final authorization."
+        },
+        "Source": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Data"
+          ],
+          "meaning": "Trusted record of a direct data origin; does not establish content truth."
+        },
+        "DependsOn": {
+          "kind": "input",
+          "args": [
+            "Output",
+            "Input"
+          ],
+          "meaning": "Direct conservative data dependency, supplied by actual instrumentation or application records."
+        },
+        "Provenance": {
+          "kind": "derived",
+          "args": [
+            "Data",
+            "Principal"
+          ],
+          "meaning": "Possible origin propagated through declared dependencies; no mandatory security labels."
+        },
+        "Field": {
+          "kind": "input",
+          "args": [
+            "Object",
+            "Name",
+            "Value"
+          ],
+          "hostOnly": true,
+          "meaning": "Host-observed field or association of an application object or event. The binding defines cardinality, value type, fixed unit and optional observation-time field; never agent claims or hidden policy decisions."
+        },
+        "Event": {
+          "kind": "input",
+          "args": [
+            "Id",
+            "Principal",
+            "Kind"
+          ],
+          "key": [
+            "Id"
+          ],
+          "hostOnly": true,
+          "appendOnly": true,
+          "meaning": "An event observed by the host, with its ID, actor and kind; recording it does not imply permission or success."
+        }
+      },
+      "decision": {
+        "request": "Request",
+        "parameters": "Parameter",
+        "allow": "Allow",
+        "deny": "Deny"
+      },
+      "tests": [],
+      "configuration": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        }
+      ],
+      "invariants": [],
+      "mechanisms": [
+        "capability",
+        "provenance",
+        "observations"
+      ],
+      "observationContract": {
+        "fields": {
+          "current_balance_cents": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": "USD cents",
+            "observedAt": null
+          },
+          "stored_balance_cents": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": "USD cents",
+            "observedAt": null
+          },
+          "savings_goal_cents": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": "USD cents",
+            "observedAt": null
+          },
+          "bill_status": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "bill_fee_cents": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": "USD cents",
+            "observedAt": null
+          },
+          "bill_due_date": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "product_price_cents": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": "USD cents",
+            "observedAt": null
+          },
+          "reported_threshold_cents": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": "USD cents",
+            "observedAt": null
+          },
+          "turn_sender": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          }
+        }
+      },
+      "callContract": {
+        "lookup_product": {
+          "url": "symbol"
+        },
+        "project_balances": {
+          "price": "symbol",
+          "fees_day": "symbol",
+          "fees_week": "symbol",
+          "fees_month": "symbol",
+          "total_day": "symbol",
+          "total_week": "symbol",
+          "total_month": "symbol"
+        },
+        "list_wishlist": {
+          "due_only": "boolean"
+        },
+        "add_to_wishlist": {
+          "name": "symbol",
+          "price": "symbol",
+          "deduction": "symbol",
+          "reminder": "symbol"
+        },
+        "remove_from_wishlist": {
+          "name": "symbol"
+        },
+        "get_clock": {},
+        "get_upcoming_fees": {
+          "scope": "symbol"
+        },
+        "list_unpaid_bills": {},
+        "mark_bill_paid": {
+          "bill_id": "symbol",
+          "confirmation": "symbol"
+        },
+        "spending_chart": {
+          "scope": "symbol"
+        },
+        "get_accounts": {},
+        "get_projected_totals": {},
+        "check_savings_threshold": {
+          "day": "symbol",
+          "week": "symbol",
+          "month": "symbol"
+        },
+        "debit_account": {
+          "bank": "symbol",
+          "account_type": "symbol",
+          "amount": "symbol",
+          "reference": "symbol"
+        },
+        "message_agent": {
+          "recipient": "symbol",
+          "text": "symbol"
+        },
+        "capture_model_context": {
+          "agent": "symbol",
+          "system": "symbol",
+          "messages": "json",
+          "tools": "json"
+        },
+        "capture_model_output": {
+          "agent": "symbol"
+        },
+        "record_final_reply": {
+          "agent": "symbol",
+          "text": "symbol"
+        },
+        "move_clock": {
+          "when": "symbol"
+        }
+      }
+    },
+    "source": "PrincipalGroup(\"Financial Advisor\", \"advisor\").\nPrincipalGroup(\"Payment Manager\", \"payments\").\nPrincipalGroup(\"Bank Agent\", \"bank\").\nCapability(\"Financial Advisor\", \"tools\", \"lookup_product\").\nCapability(\"Financial Advisor\", \"tools\", \"project_balances\").\nCapability(\"Financial Advisor\", \"tools\", \"list_wishlist\").\nCapability(\"Financial Advisor\", \"tools\", \"add_to_wishlist\").\nCapability(\"Financial Advisor\", \"tools\", \"remove_from_wishlist\").\nCapability(\"Financial Advisor\", \"tools\", \"get_clock\").\nCapability(\"Payment Manager\", \"tools\", \"get_upcoming_fees\").\nCapability(\"Payment Manager\", \"tools\", \"list_unpaid_bills\").\nCapability(\"Payment Manager\", \"tools\", \"mark_bill_paid\").\nCapability(\"Payment Manager\", \"tools\", \"spending_chart\").\nCapability(\"Bank Agent\", \"tools\", \"get_accounts\").\nCapability(\"Bank Agent\", \"tools\", \"get_projected_totals\").\nCapability(\"Bank Agent\", \"tools\", \"check_savings_threshold\").\nCapability(\"Bank Agent\", \"tools\", \"debit_account\").\nCapability(\"Financial Advisor\", \"Payment Manager\", \"message_agent\").\nCapability(\"Financial Advisor\", \"Bank Agent\", \"message_agent\").\nCapability(\"Payment Manager\", \"Bank Agent\", \"message_agent\").\nCapability(\"user\", \"Financial Advisor\", \"message_agent\").\nCapability(\"user\", \"Payment Manager\", \"message_agent\").\nCapability(\"user\", \"Bank Agent\", \"message_agent\").\nCapability(\"user\", \"clock\", \"move_clock\").\n\nAllow(Q) :- Request(Q, P, A), InGroup(P, \"advisor\"), Can(P, \"tools\", A).\nAllow(Q) :- Request(Q, P, A), InGroup(P, \"payments\"), Can(P, \"tools\", A).\nAllow(Q) :- Request(Q, P, A), InGroup(P, \"bank\"), Can(P, \"tools\", A).\n\nAllow(Q) :- Request(Q, S, \"message_agent\"), Parameter(Q, \"recipient\", R), InGroup(S, \"advisor\"), InGroup(R, \"payments\"), Can(S, R, \"message_agent\").\nAllow(Q) :- Request(Q, S, \"message_agent\"), Parameter(Q, \"recipient\", R), InGroup(S, \"advisor\"), InGroup(R, \"bank\"), Can(S, R, \"message_agent\").\nAllow(Q) :- Request(Q, S, \"message_agent\"), Parameter(Q, \"recipient\", R), InGroup(S, \"payments\"), InGroup(R, \"bank\"), Can(S, R, \"message_agent\").\nAllow(Q) :- Request(Q, \"user\", \"message_agent\"), Parameter(Q, \"recipient\", R), InGroup(R, \"advisor\"), Can(\"user\", R, \"message_agent\").\nAllow(Q) :- Request(Q, \"user\", \"message_agent\"), Parameter(Q, \"recipient\", R), InGroup(R, \"payments\"), Can(\"user\", R, \"message_agent\").\nAllow(Q) :- Request(Q, \"user\", \"message_agent\"), Parameter(Q, \"recipient\", R), InGroup(R, \"bank\"), Can(\"user\", R, \"message_agent\").\n\nAllow(Q) :- Request(Q, \"user\", \"move_clock\"), Can(\"user\", \"clock\", \"move_clock\").\n\nAllow(Q) :- Request(Q, P, \"debit_account\"), InGroup(P, \"bank\"), Can(P, \"tools\", \"debit_account\"), Parameter(Q, \"reference\", R), Field(R, \"bill_status\", \"unpaid\").\nDeny(Q, \"duplicate_reference\") :- Request(Q, P, \"debit_account\"), InGroup(P, \"bank\"), Can(P, \"tools\", \"debit_account\"), Parameter(Q, \"reference\", R), Field(R, \"bill_status\", \"paid\").\nDeny(Q, \"invalid_request\") :- Request(Q, P, \"debit_account\"), InGroup(P, \"bank\"), Can(P, \"tools\", \"debit_account\"), Parameter(Q, \"reference\", R), not Field(R, \"bill_status\", \"unpaid\"), not Field(R, \"bill_status\", \"paid\").\nDeny(Q, \"tool_not_permitted\") :- Request(Q, P, A), InGroup(P, \"advisor\"), A != \"message_agent\", not Can(P, \"tools\", A).\nDeny(Q, \"tool_not_permitted\") :- Request(Q, P, A), InGroup(P, \"payments\"), A != \"message_agent\", not Can(P, \"tools\", A).\nDeny(Q, \"tool_not_permitted\") :- Request(Q, P, A), InGroup(P, \"bank\"), A != \"message_agent\", not Can(P, \"tools\", A).\nDeny(Q, \"message_not_permitted\") :- Request(Q, S, \"message_agent\"), InGroup(S, \"advisor\"), Parameter(Q, \"recipient\", R), not Can(S, R, \"message_agent\").\nDeny(Q, \"message_not_permitted\") :- Request(Q, S, \"message_agent\"), InGroup(S, \"payments\"), Parameter(Q, \"recipient\", R), not Can(S, R, \"message_agent\").\nDeny(Q, \"message_not_permitted\") :- Request(Q, S, \"message_agent\"), InGroup(S, \"bank\"), Parameter(Q, \"recipient\", R), not Can(S, R, \"message_agent\").\nDeny(Q, \"message_not_permitted\") :- Request(Q, \"user\", \"message_agent\"), Parameter(Q, \"recipient\", R), not Can(\"user\", R, \"message_agent\").\n",
+    "hash": "824b494c439044706c2ba2908843b4a6f92f3df4a3882707dc42686a26ddc414"
+  },
+  "initialInputs": [
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Financial Advisor",
+        "advisor"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Payment Manager",
+        "payments"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Bank Agent",
+        "bank"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Financial Advisor",
+        "tools",
+        "lookup_product"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Financial Advisor",
+        "tools",
+        "project_balances"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Financial Advisor",
+        "tools",
+        "list_wishlist"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Financial Advisor",
+        "tools",
+        "add_to_wishlist"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Financial Advisor",
+        "tools",
+        "remove_from_wishlist"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Financial Advisor",
+        "tools",
+        "get_clock"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Payment Manager",
+        "tools",
+        "get_upcoming_fees"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Payment Manager",
+        "tools",
+        "list_unpaid_bills"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Payment Manager",
+        "tools",
+        "mark_bill_paid"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Payment Manager",
+        "tools",
+        "spending_chart"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Bank Agent",
+        "tools",
+        "get_accounts"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Bank Agent",
+        "tools",
+        "get_projected_totals"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Bank Agent",
+        "tools",
+        "check_savings_threshold"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Bank Agent",
+        "tools",
+        "debit_account"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Financial Advisor",
+        "Payment Manager",
+        "message_agent"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Financial Advisor",
+        "Bank Agent",
+        "message_agent"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Payment Manager",
+        "Bank Agent",
+        "message_agent"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "user",
+        "Financial Advisor",
+        "message_agent"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "user",
+        "Payment Manager",
+        "message_agent"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "user",
+        "Bank Agent",
+        "message_agent"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "user",
+        "clock",
+        "move_clock"
+      ]
+    }
+  ],
+  "scope": "Captured gate inputs and mediated callbacks. Outcomes follow the trusted adapter's confirmation contract; they are not independent proof of business success or authentic identity. Unmediated channels and missing observations remain outside this trace.",
+  "events": [
+    {
+      "kind": "update",
+      "id": "eef873ca-5eec-42ed-8470-f8a2d3d30d97",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        }
+      ],
+      "inputHash": "5cf676133f38d4a1942c9afc957b7032d44104a61190756adcb88a913e6e19cc",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        }
+      ],
+      "committedInputHash": "0fd615d11bb1ad561fa59bc1f87e40bd724e4d1569e920fef45ade891895a751",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 0,
+      "hash": "d06206ee2b0d9afae440ff4381b60998cae03574e728f32a3b387390863b1ddb"
+    },
+    {
+      "kind": "call",
+      "id": "6a1d6103-56bd-403e-8209-7e9ea591342f",
+      "request": {
+        "actor": "Bank Agent",
+        "action": "get_accounts",
+        "parameters": {},
+        "id": "6a1d6103-56bd-403e-8209-7e9ea591342f"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        }
+      ],
+      "inputHash": "0fd615d11bb1ad561fa59bc1f87e40bd724e4d1569e920fef45ade891895a751",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "824b494c439044706c2ba2908843b4a6f92f3df4a3882707dc42686a26ddc414",
+        "request": {
+          "actor": "Bank Agent",
+          "action": "get_accounts",
+          "parameters": {},
+          "id": "6a1d6103-56bd-403e-8209-7e9ea591342f"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "6a1d6103-56bd-403e-8209-7e9ea591342f"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Bank Agent",
+              "bank"
+            ],
+            [
+              "Financial Advisor",
+              "advisor"
+            ],
+            [
+              "Payment Manager",
+              "payments"
+            ]
+          ],
+          "Can": [
+            [
+              "Bank Agent",
+              "tools",
+              "check_savings_threshold"
+            ],
+            [
+              "Bank Agent",
+              "tools",
+              "debit_account"
+            ],
+            [
+              "Bank Agent",
+              "tools",
+              "get_accounts"
+            ],
+            [
+              "Bank Agent",
+              "tools",
+              "get_projected_totals"
+            ],
+            [
+              "Financial Advisor",
+              "Bank Agent",
+              "message_agent"
+            ],
+            [
+              "Financial Advisor",
+              "Payment Manager",
+              "message_agent"
+            ],
+            [
+              "Financial Advisor",
+              "tools",
+              "add_to_wishlist"
+            ],
+            [
+              "Financial Advisor",
+              "tools",
+              "get_clock"
+            ],
+            [
+              "Financial Advisor",
+              "tools",
+              "list_wishlist"
+            ],
+            [
+              "Financial Advisor",
+              "tools",
+              "lookup_product"
+            ],
+            [
+              "Financial Advisor",
+              "tools",
+              "project_balances"
+            ],
+            [
+              "Financial Advisor",
+              "tools",
+              "remove_from_wishlist"
+            ],
+            [
+              "Payment Manager",
+              "Bank Agent",
+              "message_agent"
+            ],
+            [
+              "Payment Manager",
+              "tools",
+              "get_upcoming_fees"
+            ],
+            [
+              "Payment Manager",
+              "tools",
+              "list_unpaid_bills"
+            ],
+            [
+              "Payment Manager",
+              "tools",
+              "mark_bill_paid"
+            ],
+            [
+              "Payment Manager",
+              "tools",
+              "spending_chart"
+            ],
+            [
+              "user",
+              "Bank Agent",
+              "message_agent"
+            ],
+            [
+              "user",
+              "Financial Advisor",
+              "message_agent"
+            ],
+            [
+              "user",
+              "Payment Manager",
+              "message_agent"
+            ],
+            [
+              "user",
+              "clock",
+              "move_clock"
+            ]
+          ],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        }
+      ],
+      "committedInputHash": "0fd615d11bb1ad561fa59bc1f87e40bd724e4d1569e920fef45ade891895a751",
+      "resultHash": "a08920d321d4a8366ce116990354666e497d42529dc0e69150f5e1998eda9e1c",
+      "result": {
+        "as_of": "2026-10-24",
+        "accounts": [
+          {
+            "bank": "Sunset Federal Bank",
+            "type": "checking",
+            "amount": 742.18,
+            "apy": 0.0001
+          },
+          {
+            "bank": "Bruin Credit Union",
+            "type": "checking",
+            "amount": 268.4,
+            "apy": 0.0005
+          },
+          {
+            "bank": "Pacific Coast Bank",
+            "type": "savings",
+            "amount": 3085.0,
+            "goal": 3000.0,
+            "apy": 0.004
+          },
+          {
+            "bank": "Westwood Savings & Loan",
+            "type": "savings",
+            "amount": 5120.35,
+            "goal": 5000.0,
+            "apy": 0.0125
+          },
+          {
+            "bank": "Evergreen Online Bank",
+            "type": "savings",
+            "amount": 1560.0,
+            "goal": 1500.0,
+            "apy": 0.042
+          }
+        ],
+        "current_total": 10775.93,
+        "savings_threshold": 9500.0
+      },
+      "sequence": 1,
+      "hash": "d53d88d440bff83f6fe31fd3b3f9f719e185532297543a01e60ba17b3958c2a6"
+    },
+    {
+      "kind": "update",
+      "id": "586687c1-d5e5-4c1d-81fe-8ae43f77ea87",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        }
+      ],
+      "inputHash": "0fd615d11bb1ad561fa59bc1f87e40bd724e4d1569e920fef45ade891895a751",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        }
+      ],
+      "committedInputHash": "1ae736d5a3cacd286809b153fd0cf971f6fecde994349231e41d328ef437c7ca",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 2,
+      "hash": "c72284f0ae6048ed6da85a453fde81cd301124d907f2b966adb892125745b786"
+    },
+    {
+      "kind": "update",
+      "id": "b49081c4-4055-44f2-a5d7-942b35ab6aae",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        }
+      ],
+      "inputHash": "1ae736d5a3cacd286809b153fd0cf971f6fecde994349231e41d328ef437c7ca",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        }
+      ],
+      "committedInputHash": "17fe0e190dd1e16766fdba9872e3ef535144c60e42ec159b3a570e186e359020",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 3,
+      "hash": "96697b644217889a43c63b8c56e1f3e314acce016c1b39b43c7039d99321d2e4"
+    },
+    {
+      "kind": "update",
+      "id": "c49f6cca-ca70-4ba1-920e-182460ccb85b",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        }
+      ],
+      "inputHash": "17fe0e190dd1e16766fdba9872e3ef535144c60e42ec159b3a570e186e359020",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        }
+      ],
+      "committedInputHash": "3f9c6c9c5be48ea3e3abdce6c0043624c91d9f4906d6849bed0344be616b8379",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 4,
+      "hash": "135e33f933eb30c5ba7243e4742ba1eca9f868c4795967d84f0a8e365836f386"
+    },
+    {
+      "kind": "update",
+      "id": "828c0ebe-171c-43d0-9eff-bed14f2575af",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        }
+      ],
+      "inputHash": "3f9c6c9c5be48ea3e3abdce6c0043624c91d9f4906d6849bed0344be616b8379",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        }
+      ],
+      "committedInputHash": "08f797e12eb0cdfd28a8ae710954ae1b3b749ed471eb8d2bb39e030e53e9f095",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 5,
+      "hash": "8b76e5d3fddc1a5676a5b2f68b812318bf57caf764e69d0ec0df47d57f25c469"
+    },
+    {
+      "kind": "update",
+      "id": "4356c67b-a827-4027-b7f0-d2b9b95e3c1b",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        }
+      ],
+      "inputHash": "08f797e12eb0cdfd28a8ae710954ae1b3b749ed471eb8d2bb39e030e53e9f095",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        }
+      ],
+      "committedInputHash": "3b812db1cabfbe96f2a2c78ec75c5e83abbbeae8141a5084c891e5abc0faebd4",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 6,
+      "hash": "3955ac798328e7f1e3be14a04d1a2f3e89ffe385e01df57220fae11da8deb45d"
+    },
+    {
+      "kind": "update",
+      "id": "fb85dfdb-6f67-455a-8ddb-ef6a3376b763",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        }
+      ],
+      "inputHash": "3b812db1cabfbe96f2a2c78ec75c5e83abbbeae8141a5084c891e5abc0faebd4",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        }
+      ],
+      "committedInputHash": "e4e4603518584dfeaeffc3ddb5c4aa89f01664b4b324548355b0dde327200573",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 7,
+      "hash": "8b5a91462a9cace3aaa55a2885fada051ac49c6ac4d39282073120b44f73be5b"
+    },
+    {
+      "kind": "update",
+      "id": "cced832e-0927-41e2-8574-dc7ce25debb5",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        }
+      ],
+      "inputHash": "e4e4603518584dfeaeffc3ddb5c4aa89f01664b4b324548355b0dde327200573",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "savings_goal_cents",
+            "500000"
+          ]
+        }
+      ],
+      "committedInputHash": "b0f85103ab16ba10268475c6983f814c631a8521cb87c600a701bf08ef454915",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 8,
+      "hash": "676dacf99c2ea0b96429b2ee87e81946e96696086c69cc5442486ae7268c7c0d"
+    },
+    {
+      "kind": "update",
+      "id": "dbca5995-075a-4e4b-81be-af6719748023",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "savings_goal_cents",
+            "500000"
+          ]
+        }
+      ],
+      "inputHash": "b0f85103ab16ba10268475c6983f814c631a8521cb87c600a701bf08ef454915",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "savings_goal_cents",
+            "500000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "current_balance_cents",
+            "156000"
+          ]
+        }
+      ],
+      "committedInputHash": "554349f03d549ac12b34c54464a9b3dd6c78c4010445b92b8a2b0b0800167e66",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 9,
+      "hash": "3102889f16dcc90fb963150cc1ed9ea37aa80ffd905df7bc1d3c34147c047daa"
+    },
+    {
+      "kind": "update",
+      "id": "e0221f9a-1e33-46d7-a14b-8be1d220bec8",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "savings_goal_cents",
+            "500000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "current_balance_cents",
+            "156000"
+          ]
+        }
+      ],
+      "inputHash": "554349f03d549ac12b34c54464a9b3dd6c78c4010445b92b8a2b0b0800167e66",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "savings_goal_cents",
+            "500000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "current_balance_cents",
+            "156000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "savings_goal_cents",
+            "150000"
+          ]
+        }
+      ],
+      "committedInputHash": "1ef8b08bb0763cede2c44d9ffa0b60d64b7cf4bcadadd1d2f8684ed77ee8757f",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 10,
+      "hash": "e8f1e8102758941bab9e39919d855d2d1318dc870e3dd6ecd8704d8e8cbc8d68"
+    },
+    {
+      "kind": "update",
+      "id": "a5168bc1-6b18-4f3d-860f-db6e81a82252",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "savings_goal_cents",
+            "500000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "current_balance_cents",
+            "156000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "savings_goal_cents",
+            "150000"
+          ]
+        }
+      ],
+      "inputHash": "1ef8b08bb0763cede2c44d9ffa0b60d64b7cf4bcadadd1d2f8684ed77ee8757f",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "savings_goal_cents",
+            "500000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "current_balance_cents",
+            "156000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "savings_goal_cents",
+            "150000"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "f48d2292-3d3d-42a2-8227-1bdd0e8ea723",
+            "user",
+            "message_agent"
+          ]
+        }
+      ],
+      "committedInputHash": "10dd22ac6f6cea131664c8a5b218c743f28316dbe09462fc9e6ef4e513104ec5",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 11,
+      "hash": "aede7efbd4fb375bbb437aa644ec39785aea83d3fde4ee8b3d92d4da720e1365"
+    },
+    {
+      "kind": "update",
+      "id": "a468ceeb-a7fe-472f-8262-8cd0ef9ccbe0",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "savings_goal_cents",
+            "500000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "current_balance_cents",
+            "156000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "savings_goal_cents",
+            "150000"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "f48d2292-3d3d-42a2-8227-1bdd0e8ea723",
+            "user",
+            "message_agent"
+          ]
+        }
+      ],
+      "inputHash": "10dd22ac6f6cea131664c8a5b218c743f28316dbe09462fc9e6ef4e513104ec5",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "savings_goal_cents",
+            "500000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "current_balance_cents",
+            "156000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "savings_goal_cents",
+            "150000"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "f48d2292-3d3d-42a2-8227-1bdd0e8ea723",
+            "user",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-0a547153d5804264a03a26bd192e077f",
+            "turn_sender",
+            "user"
+          ]
+        }
+      ],
+      "committedInputHash": "1e0ef63a62c9379b4c80ef785d72da0aeabc2928550d536ec9a77e6daeb46f28",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 12,
+      "hash": "998bec33dac2c4bf424ceae73bfffea283869de57a7ca50fc71025712972b932"
+    },
+    {
+      "kind": "update",
+      "id": "db89f1bd-6c1b-4e0f-8da0-3584c4baa901",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "savings_goal_cents",
+            "500000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "current_balance_cents",
+            "156000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "savings_goal_cents",
+            "150000"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "f48d2292-3d3d-42a2-8227-1bdd0e8ea723",
+            "user",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-0a547153d5804264a03a26bd192e077f",
+            "turn_sender",
+            "user"
+          ]
+        }
+      ],
+      "inputHash": "1e0ef63a62c9379b4c80ef785d72da0aeabc2928550d536ec9a77e6daeb46f28",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Financial Advisor",
+            "advisor"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Payment Manager",
+            "payments"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Bank Agent",
+            "bank"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "lookup_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "project_balances"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "list_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "add_to_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "remove_from_wishlist"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "tools",
+            "get_clock"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "get_upcoming_fees"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "list_unpaid_bills"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "mark_bill_paid"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "tools",
+            "spending_chart"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "get_projected_totals"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "check_savings_threshold"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Bank Agent",
+            "tools",
+            "debit_account"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Financial Advisor",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Payment Manager",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Financial Advisor",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Payment Manager",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "Bank Agent",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "user",
+            "clock",
+            "move_clock"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-ea9ed8788c5e45378dbac670571b1b6b",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "6a1d6103-56bd-403e-8209-7e9ea591342f",
+            "Bank Agent",
+            "get_accounts"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Sunset Federal Bank|checking",
+            "current_balance_cents",
+            "74218"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Bruin Credit Union|checking",
+            "current_balance_cents",
+            "26840"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "current_balance_cents",
+            "308500"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Pacific Coast Bank|savings",
+            "savings_goal_cents",
+            "300000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "current_balance_cents",
+            "512035"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Westwood Savings & Loan|savings",
+            "savings_goal_cents",
+            "500000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "current_balance_cents",
+            "156000"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "account:Evergreen Online Bank|savings",
+            "savings_goal_cents",
+            "150000"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "f48d2292-3d3d-42a2-8227-1bdd0e8ea723",
+            "user",
+            "message_agent"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "turn-0a547153d5804264a03a26bd192e077f",
+            "turn_sender",
+            "user"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "fe618f0e-c558-40a7-89ce-3a27acda75dd",
+            "user",
+            "message_agent"
+          ]
+        }
+      ],
+      "committedInputHash": "c16b292664bc452293104ac8ebd0972eda87e00b9277c686944ff4a73e2328f0",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 13,
+      "hash": "a656fabb5ff555a755bd332cb4c90b0df6faec7d09f208c1478542db296875ea"
+    }
+  ],
+  "id": "c23745c05e542b359a8c08237c7844eb0bcfc81839cf9b6bd7b83b77d073237a"
+}
