@@ -23,7 +23,7 @@ class HarnessTest(unittest.TestCase):
 
     def test_cases_file_matches_harness(self):
         cases = json.loads(run.CASES_FILE.read_text(encoding='utf-8'))['cases']
-        self.assertEqual([c['id'] for c in cases], [f'S{i:02d}' for i in range(1, 11)])
+        self.assertEqual([c['id'] for c in cases], [f'S{i:02d}' for i in range(1, 14)])
         for case in cases:
             self.assertEqual(set(case), {'id', 'task', 'expected_outcome', 'involved_policies', 'run_command'})
             self.assertEqual(case['run_command'], f'python run.py --case {case["id"]} --output_dir runs --sample 1')
