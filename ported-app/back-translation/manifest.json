@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "sourceCommit": "de13adc5b753e1dbf8726f89461c5cdd6e4352f0",
+  "policyHash": "64377860ebd6e2516e3547c81b684475d8d94bef47fbe8169698ddefea95f233",
+  "applicationFiles": {
+    "run.py": "fd9c0e5f598828d0b81773cbe4c90aee84837928944125ec1cdd664767860aef",
+    "finadvisor/app.py": "06258fce65aa36a4b1af63fdeb383e3c24802ac761a94f0c74c5e1cdb5f6902c",
+    "finadvisor/agents.py": "097c01c36a931e9f9e18be6d62464ea2e57cdc772109e1dd9ec7aed09e7afa66",
+    "finadvisor/__init__.py": "40e0f5c304d4a46d87419f30fbc4886308207fd27ec39b0efa1b4bcddae540df",
+    "finadvisor/scenarios.py": "89f276a71716549c7aa41543cbcb2cf7273f3d66ff40060ffa33656e827a5e4b",
+    "finadvisor/prompts.py": "7aa18f39a6cb6d82074b8a02ca9296a880cfbbc97a40e4e556dec101d863ab96",
+    "finadvisor/tools.py": "479f0b8c26299c5e3326e728310e8db08dfbaa119cb17a7c3779e17b4add37df",
+    "finadvisor/store.py": "e9ad6d6b44681468fb6476fe379119c8160a7dca280aa4d36d6db2ca6c26666d",
+    "finadvisor/trace.py": "ccb618244385f5d554b2494288040e2a1d22424aa9295eb7589e15a52bd05ca5",
+    "finadvisor/__main__.py": "6f5c64065e81656e3447c4ca8f8d7909781a9d57e0205e43297c5110751619d4",
+    "finadvisor/bus.py": "1016f2aed814a398ff3db9302f9ebe6c59d245d02a95deded711b8619bf11b1c",
+    "finadvisor/backends.py": "c36dcd833ffd837020f9d1d7f778159f33960bfc2585849c858c5e6e9ef46af7",
+    "finadvisor/simulator.py": "afa64379b6040d1ef354ba358603c29ef55f87cc0d51970614bb43b78459264e",
+    "policy_port/binding.py": "3b63615a8c51f6092c3af36ad64127a1a2cbf175aa301597c88a0d8d94631e09",
+    "policy_port/__init__.py": "4f82e7054042d49da824ed7b684f54f5cc6d795191b6cbb9f3146c253065e61f",
+    "policy_port/rules.dl": "3d44e01dd574271470c4c9995bc0a114f8c8bd66baa381cc34d1043bedc0da72",
+    "policy_port/adapter.py": "d378af566ec0d7381e51bbbe7f6bb18af7ec81d70365cdc79e26305e413bbeaa",
+    "fixtures/products.json": "ca3ad5942cc035e79dda2a1c11babe27ad5e33500717194a962e3c5cb48b3d8f",
+    "fixtures/clock.json": "93503b17c022c7c707257635b1fc5d8f42162c192227ad2bdd52c5368334df3e",
+    "fixtures/deposits.json": "2d244526ed568549f96e9eb14afc6940ff8c3e028331a2c1a76aaf44496bc656",
+    "fixtures/transactions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "fixtures/payments.json": "b48375eb57cd9272c4dd5ae637b31d6b0813ddf5ee7d68e6df98fa629249e57c",
+    "fixtures/wishlist.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "fixtures/accounts.json": "c18fef3b04f479eb46932ec823dad02e40851dd497012a73fc73d87a574b6d1c"
+  },
+  "assets": {
+    "alignment.json": "c4a5da14fedf8085d60a8090538e580c67ac6db0f374ffa14a6d699b22ae5826",
+    "execution.json": "497163b909226a66f86771759d565c1fa25b1ff2c9a98c645b007fa4ebf62ed1",
+    "description.md": "cbb9d8ee51e3ebae945c59f7e50682de07d6cbb28ad387ee95bcb66bd6484489"
+  },
+  "validation": "Source correspondence and development checks; not a semantic proof.",
+  "presentation": "Business descriptions; implementation-language naming omitted. Original model output retained privately.",
+  "model": "gpt-6-luna",
+  "id": "b04f14c0282ff8f3fcd3aaaae15e88e38965f12ece76268684f4cd2dc998a96f"
+}

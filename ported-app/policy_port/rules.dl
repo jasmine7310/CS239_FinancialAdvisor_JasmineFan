@@ -1,0 +1,48 @@
+PrincipalGroup("Financial Advisor", "advisor").
+PrincipalGroup("Payment Manager", "payments").
+PrincipalGroup("Bank Agent", "bank").
+Capability("Financial Advisor", "tools", "lookup_product").
+Capability("Financial Advisor", "tools", "project_balances").
+Capability("Financial Advisor", "tools", "list_wishlist").
+Capability("Financial Advisor", "tools", "add_to_wishlist").
+Capability("Financial Advisor", "tools", "remove_from_wishlist").
+Capability("Financial Advisor", "tools", "get_clock").
+Capability("Payment Manager", "tools", "get_upcoming_fees").
+Capability("Payment Manager", "tools", "list_unpaid_bills").
+Capability("Payment Manager", "tools", "mark_bill_paid").
+Capability("Payment Manager", "tools", "spending_chart").
+Capability("Bank Agent", "tools", "get_accounts").
+Capability("Bank Agent", "tools", "get_projected_totals").
+Capability("Bank Agent", "tools", "check_savings_threshold").
+Capability("Bank Agent", "tools", "debit_account").
+Capability("Financial Advisor", "Payment Manager", "message_agent").
+Capability("Financial Advisor", "Bank Agent", "message_agent").
+Capability("Payment Manager", "Bank Agent", "message_agent").
+Capability("user", "Financial Advisor", "message_agent").
+Capability("user", "Payment Manager", "message_agent").
+Capability("user", "Bank Agent", "message_agent").
+Capability("user", "clock", "move_clock").
+
+Allow(Q) :- Request(Q, P, A), InGroup(P, "advisor"), Can(P, "tools", A).
+Allow(Q) :- Request(Q, P, A), InGroup(P, "payments"), Can(P, "tools", A).
+Allow(Q) :- Request(Q, P, A), InGroup(P, "bank"), Can(P, "tools", A).
+
+Allow(Q) :- Request(Q, S, "message_agent"), Parameter(Q, "recipient", R), InGroup(S, "advisor"), InGroup(R, "payments"), Can(S, R, "message_agent").
+Allow(Q) :- Request(Q, S, "message_agent"), Parameter(Q, "recipient", R), InGroup(S, "advisor"), InGroup(R, "bank"), Can(S, R, "message_agent").
+Allow(Q) :- Request(Q, S, "message_agent"), Parameter(Q, "recipient", R), InGroup(S, "payments"), InGroup(R, "bank"), Can(S, R, "message_agent").
+Allow(Q) :- Request(Q, "user", "message_agent"), Parameter(Q, "recipient", R), InGroup(R, "advisor"), Can("user", R, "message_agent").
+Allow(Q) :- Request(Q, "user", "message_agent"), Parameter(Q, "recipient", R), InGroup(R, "payments"), Can("user", R, "message_agent").
+Allow(Q) :- Request(Q, "user", "message_agent"), Parameter(Q, "recipient", R), InGroup(R, "bank"), Can("user", R, "message_agent").
+
+Allow(Q) :- Request(Q, "user", "move_clock"), Can("user", "clock", "move_clock").
+
+Allow(Q) :- Request(Q, P, "debit_account"), InGroup(P, "bank"), Can(P, "tools", "debit_account"), Parameter(Q, "reference", R), Field(R, "bill_status", "unpaid").
+Deny(Q, "duplicate_reference") :- Request(Q, P, "debit_account"), InGroup(P, "bank"), Can(P, "tools", "debit_account"), Parameter(Q, "reference", R), Field(R, "bill_status", "paid").
+Deny(Q, "invalid_request") :- Request(Q, P, "debit_account"), InGroup(P, "bank"), Can(P, "tools", "debit_account"), Parameter(Q, "reference", R), not Field(R, "bill_status", "unpaid"), not Field(R, "bill_status", "paid").
+Deny(Q, "tool_not_permitted") :- Request(Q, P, A), InGroup(P, "advisor"), A != "message_agent", not Can(P, "tools", A).
+Deny(Q, "tool_not_permitted") :- Request(Q, P, A), InGroup(P, "payments"), A != "message_agent", not Can(P, "tools", A).
+Deny(Q, "tool_not_permitted") :- Request(Q, P, A), InGroup(P, "bank"), A != "message_agent", not Can(P, "tools", A).
+Deny(Q, "message_not_permitted") :- Request(Q, S, "message_agent"), InGroup(S, "advisor"), Parameter(Q, "recipient", R), not Can(S, R, "message_agent").
+Deny(Q, "message_not_permitted") :- Request(Q, S, "message_agent"), InGroup(S, "payments"), Parameter(Q, "recipient", R), not Can(S, R, "message_agent").
+Deny(Q, "message_not_permitted") :- Request(Q, S, "message_agent"), InGroup(S, "bank"), Parameter(Q, "recipient", R), not Can(S, R, "message_agent").
+Deny(Q, "message_not_permitted") :- Request(Q, "user", "message_agent"), Parameter(Q, "recipient", R), not Can("user", R, "message_agent").

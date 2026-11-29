@@ -1,0 +1,2 @@
+# Python 3.10+. The only dependency; the scripted backend and the tests need none.
+anthropic>=2.12,<3
