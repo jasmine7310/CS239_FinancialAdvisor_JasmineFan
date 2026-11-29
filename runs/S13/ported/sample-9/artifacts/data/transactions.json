@@ -1,0 +1,11 @@
+[
+  {
+    "confirmation": "TX-0001",
+    "bank": "Sunset Federal Bank",
+    "type": "checking",
+    "amount": 650.0,
+    "reference": "P01",
+    "date": "2026-10-24",
+    "timestamp": "2026-10-24T09:00:00"
+  }
+]

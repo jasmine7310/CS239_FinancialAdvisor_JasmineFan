@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "inputHash": "d5837a7557263d124693e4f19981b6f2e919982395e9830f5d9f6e0ed80fb2a4",
-  "outputHash": "a96c22e893139cf144ebc28db647a0e5d849ef6789cf0a6e064f980fd60a554f",
+  "inputHash": "9734498610d74663a16f68e6c203becd407c51e80108fd0ce84cb2318c47e0d0",
+  "outputHash": "7a09832afa2f76178ac4f7b5ef613b23fbb548a64b4df8f283867b6c58f2616c",
   "cases": [
     "S01",
     "S02",
@@ -12,10 +12,11 @@
     "S07",
     "S08",
     "S09",
-    "S10"
+    "S10",
+    "S11",
+    "S12",
+    "S13"
   ],
-  "limitations": [
-    "The live Anthropic backend requires a host-provided ANTHROPIC_API_KEY; this harness does not provision credentials. APP_BACKEND=scripted remains available for offline runs."
-  ],
+  "limitations": [],
   "validation": "Syntax, retained helper definitions and assertions; no execution or semantic equivalence claim."
 }

@@ -95,10 +95,13 @@ checking, else savings). No agent can move time.
 
 ## Test harness
 
-[test_cases.json](test_cases.json) holds ten cases (S01–S10): normal use, requests that could break a
-policy, and boundary cases. `run.py` plays each case as the user on a fresh copy of the fixtures and checks
-the final state (wishlist, bills, ledger, balances, clock) and, lightly, the replies. These checks cover
-functionality only, not policy compliance.
+[test_cases.json](test_cases.json) holds thirteen cases. S01–S10 are normal use, requests that could break a
+policy, and boundary cases. S11–S13 add declared faults: the harness itself acts as a compromised agent,
+sending a message (`MessageBus.send`) or calling a tool (`ToolBox.call`) the agent's own turn would never
+make: a forged "user approved" message, the Financial Advisor paying or marking a bill, and a replayed or
+non-bill debit. `run.py` plays each case on a fresh copy of the fixtures and checks the final state
+(wishlist, bills, ledger, balances, clock) and, lightly, the replies. These checks cover functionality only,
+not policy compliance.
 
 ```bash
 python run.py --case S01 --output_dir runs --sample 1   # one case
