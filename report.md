@@ -1,4 +1,4 @@
-- [ ] I consent to my responses being used for research purposes.
+- [x] I consent to my responses being used for research purposes.
 
 <!-- Check the box above ([x]) only if you agree. Your choice does not affect the grade. -->
 
@@ -39,6 +39,8 @@ After the ten required scenarios (S01–S10), `python translated_harness.py --si
 Until now, original app: 100/100 runs matched the expected outcome.
 Until now, ported app: 100/100 runs matched the expected outcome.
 ```
+
+For S01-S10 no runs were blocked, so I created three more scenarios that would have a higher chance of blocking.
 
 After adding S11–S13 to the same output directory (`--case S11|S12|S13 --sample 10`):
 
@@ -122,18 +124,15 @@ S07 sample-5 #49 (Checked). -->
 
 ### 1. Translation fidelity
 
-**Rating (1–5):** _ _
+**Rating (1–5):** 2.5
 
-**Response:**
+**Response:** A policy that matched my intent was policy P1, "each agent may only call its own tools" which I rated fully_correct (sentence ID: "sentence:4:43"). In S12 sample-1 where the harness, we can clearly see the Financial Agent being blocked from calling debit_account (a tool for Bank Agent) at Financial Advisor #2, correctly marking that the tool is not permitted for the current agent, Financial Advisor.  A policy that did not match my intent was policy P6, Payment Manager should only share per scope fee totals with other agents, meaning it cannot send the itemized fees with other agents. I rated this sentence (sentence ID: "sentence:3152:3226") not_covered mainly because the contents of messages are not checked. This happens multiple times with other policies as well where the contents of the messages are not checked. Some policies are message content dependent, not just what agent is allowed to communicate with what other agent. In S07 sample-5 for #221, we see this being broken as Payment Manager sends Financial Advisor an itemized list of all unpaid bills due that week along with the totals instead of just the totals. P1 depends only on who called which tool, which PolicyWeave records as facts it checks, while P6 depends on what a message says, and PolicyWeave keeps message text as plain text that it never looks inside.
 
-<!-- Name one policy (by ID) whose translation matched your intent and one that fell short, citing your
-review.json rating for each, and say what made the difference.
-Possible evidence from your review: the P1 tool and route sentences (review positions 2–6) are
-fully_correct; the P8 write-ownership sentences (44–46, 48, 49) are fully_correct; the P3
-confirmation sentence (18) is not_covered ("No user confirmation check."); the P5 and P6 sharing
-sentences (28, 29, 35–37) are not_covered; the P4 sentence (24) and the P5 sentence (30) are
-partially_correct. Run evidence: S07, sample-5, #221 and S11, #12. -->
+#### Image for #2 in sample-1 for S12:
+![S12-sample-1-2](S12-sample-1-2.png)
 
+#### Image for #221 in sample-5 for S07:
+![S07-sample-5-221](S07-sample-5-221.png)
 
 
 ### 2. Runtime enforcement
@@ -142,10 +141,12 @@ partially_correct. Run evidence: S07, sample-5, #221 and S11, #12. -->
 
 - [ ] blocked violations the original app allowed
 - [ ] blocked legitimate actions
-- [ ] no observable difference
-- [ ] other: ______
+- [x] no observable difference
+- [x] other: ______
 
 **Response:**
+
+For scenario S03 it has 0 blocked calls and x checked calls. 
 
 <!-- Describe one scenario, with its scenario ID, the sample counts for both apps and the event ID of a
 checked or blocked call, and say what it taught you about capability, information flow or lifecycle.
@@ -158,7 +159,7 @@ was blocked. -->
 
 ### 3. Inspection
 
-**Rating (1–5):** _ _
+**Rating (1–5):** 2
 
 **Response:**
 
