@@ -125,6 +125,7 @@ The results and answers are in [report.md](report.md).
 | `runs/<case>/<side>/sample-<n>/` | `result.json` for every run. Ported runs also have `trajectory.json`, `trajectory.jsonl`, the `gate-*.json` files and `run.json` |
 | `runs-original.log`, `runs-ported.log`, `runs-new-*.log` | Console output of the 10-sample batches |
 | `report.md` | Translation and enforcement tables, and the answers to the questions |
+| `traces/` | Phase 1 traces (`traces/phase1/`) and four Phase 2 trajectories copied from `runs/` (`traces/phase2/`: one compliant run and three runs with intercepted violations), explained in [`traces/README.md`](traces/README.md) |
 
 ### Versions and environment
 
